@@ -19,7 +19,11 @@ def create_container(endpoint, dataset_graph, options):
     escaped_dataset = re.sub(r"[/:#]", "_", options["DATASET_URL"]) if options["DATASET_URL"] else None
     # To store the state in a volume, we need to have a way to handle the same endpoint being used
     # for more than one dataset, so we include the url in the path
-    state_volume = [f"{CONSUMER_STATE_DIR}/{escaped_dataset}/{escaped_endpoint}:/data"] if CONSUMER_STATE_DIR and escaped_dataset else None
+    if CONSUMER_STATE_DIR and escaped_dataset:
+        state_volume = [f"{CONSUMER_STATE_DIR}/{escaped_dataset}/{escaped_endpoint}:/data"]
+        environment_options["PERSIST_STATE"] = "true"
+    else:
+        state_volume = None
 
     # Make consumers show up in same overview for docker-compose ps
     if COMPOSE_PROJECT:
