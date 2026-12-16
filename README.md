@@ -65,3 +65,6 @@ This service can be configured to create consumers when LDES datasets get create
 - `COMPOSE_PROJECT`: (optional) The compose project label to attach to the consumer containers, so they show up in `docker-compose ps` overview of the project.
 - `REMOVE_CONTAINERS_ON_DELETE`: whether to remove (besides stopping) the associated container when a dataset is deleted (default: `False`)
 - `CONSUMER_STATE_DIR`: (optional) The full (not relative) path of where to store current state information for created consumers. Allows syncing to recover if a container is destroyed.
+- `CONSUMER_BATCH_SIZE`: (optional) The number of members to put into each batch from the LDES feed (default: `1`)
+- `CONSUMER_BATCH_DELAY_MS`: (optional) The delay between handling each batch of LDES members (default: `0`)
+- `CONSUMER_BATCH_TIMEOUT_MS`: (optional) The timeout to wait for more members before sending an incomplete batch (default: `1000`)

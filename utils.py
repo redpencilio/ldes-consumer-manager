@@ -1,6 +1,8 @@
 import re
 from helpers import generate_uuid, logger
-from config import CONSUMER_IMAGE, MU_NETWORK, CONTAINER_LABEL, COMPOSE_PROJECT, CONSUMER_STATE_DIR
+from config import (CONSUMER_IMAGE, MU_NETWORK, CONTAINER_LABEL,
+                    COMPOSE_PROJECT, CONSUMER_STATE_DIR, MEMBER_BATCH_SIZE,
+                    MEMBER_BATCH_DELAY_MS, MEMBER_BATCH_TIMEOUT_MS)
 import docker
 
 def create_container(endpoint, dataset_graph, options):
@@ -14,6 +16,9 @@ def create_container(endpoint, dataset_graph, options):
     environment_options["INGEST_MODE"] = "MATERIALIZE"
     environment_options["SPARQL_BATCH_SIZE"] = "150"
     environment_options["ALLOW_MU_AUTH_SUDO"] = "true"
+    environment_options["MEMBER_BATCH_SIZE"] = MEMBER_BATCH_SIZE
+    environment_options["MEMBER_BATCH_DELAY_MS"] = MEMBER_BATCH_DELAY_MS
+    environment_options["MEMBER_BATCH_TIMEOUT_MS"] = MEMBER_BATCH_TIMEOUT_MS
     container_labels = [CONTAINER_LABEL]
     escaped_endpoint = re.sub(r"[/:#]", "_", endpoint)
     escaped_dataset = re.sub(r"[/:#]", "_", options["DATASET_URL"]) if options["DATASET_URL"] else None
